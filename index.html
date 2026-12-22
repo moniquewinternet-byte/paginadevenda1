@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude na Prática — Workshop ao Vivo | Monique Tecnologia</title>
+  <meta name="description" content="Workshop ao vivo de 3 horas para configurar o Claude do zero e sair usando de verdade. 11 de junho · 19h · R$97." />
+  <meta property="og:title" content="Claude na Prática — Workshop ao Vivo" />
+  <meta property="og:description" content="Em 3 horas ao vivo, a gente configura o Claude do zero pra você sair usando de verdade." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- REPLACE: Meta Pixel -->
+  <!-- REPLACE: Google Ads Tag -->
+  <!-- REPLACE: GTM Container -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #2E2E2E;
+      background: #EDEDED;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (max-width: 768px) { body { padding-bottom: 76px; } }
+
+    :root {
+      --orange:   #FF5A00;
+      --blue:     #0000CD;
+      --dark:     #2E2E2E;
+      --black:    #000000;
+      --white:    #FFFFFF;
+      --offwhite: #EDEDED;
+      --warm:     #F5F2EE;
+      --yellow:   #FFFBE6;
+    }
+
+    .vt323 { font-family: 'VT323', monospace; }
+
+    .wrap    { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    .wrap-md { max-width:  860px; margin: 0 auto; padding: 0 32px; }
+    .wrap-sm { max-width:  640px; margin: 0 auto; padding: 0 32px; }
+    .sec     { padding: 96px 0; }
+    .sec-sm  { padding: 64px 0; }
+
+    .s-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      letter-spacing: .12em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .s-label::before {
+      content: '';
+      display: inline-block;
+      width: 10px; height: 10px;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 17px 38px;
+      border: 2px solid var(--black);
+      box-shadow: 5px 5px 0 var(--black);
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: -.01em;
+      transition: transform .1s, box-shadow .1s;
+      text-align: center;
+      line-height: 1;
+    }
+    .btn:hover  { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--black); }
+    .btn:active { transform: translate(5px,5px); box-shadow: 0   0   0 var(--black); }
+    .btn-full   { display: block; width: 100%; }
+    .btn-sm     { font-size: 14px; padding: 12px 22px; box-shadow: 3px 3px 0 var(--black); }
+
+    .hs-fat  { border: 3px solid var(--black); box-shadow: 7px 7px 0 var(--orange); }
+
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+    .fu.in { opacity: 1; transform: translateY(0); }
+    .fu-d1 { transition-delay: .1s; }
+    .fu-d2 { transition-delay: .2s; }
+    .fu-d3 { transition-delay: .3s; }
+
+    .bg-dots-dark {
+      background-color: #1A1A1A;
+      background-image: radial-gradient(circle, rgba(255,90,0,.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .bg-dots-light {
+      background-color: #EDEDED;
+      background-image: radial-gradient(circle, #D0D0D0 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* ── Hero ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .hero-title {
+      font-size: clamp(60px, 9vw, 108px);
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -.04em;
+      color: var(--white);
+    }
+    .hero-title .accent { color: var(--orange); }
+    .hero-sub  { font-size: clamp(20px, 2.5vw, 26px); font-weight: 700; color: var(--white); line-height: 1.35; }
+    .hero-body { font-size: 17px; color: #aaa; line-height: 1.7; }
+
+    /* ── Chat mockup ── */
+    .chat-win { background: #fff; border: 2px solid #444; box-shadow: 8px 8px 0 rgba(255,90,0,.5); overflow: hidden; }
+    .chat-bar  { background: #252525; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+    .mac-dots  { display: flex; gap: 5px; }
+    .mac-dots span { display: block; width: 11px; height: 11px; border-radius: 50%; }
+    .mac-dots .r { background: #FF5F57; }
+    .mac-dots .y { background: #FEBC2E; }
+    .mac-dots .g { background: #28C840; }
+    .chat-bar-title { font-family: 'VT323', monospace; font-size: 15px; color: #888; letter-spacing: .06em; }
+    .chat-body { background: #F5F5F5; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .msg-user   { align-self: flex-end; background: #fff; border: 1px solid #ddd; padding: 10px 14px; font-size: 13px; max-width: 80%; color: #333; line-height: 1.5; }
+    .msg-claude { align-self: flex-start; background: #fff; border: 2px solid var(--orange); padding: 10px 14px; font-size: 13px; max-width: 90%; color: #333; line-height: 1.55; }
+    .msg-tag    { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--orange); margin-bottom: 5px; }
+
+    /* ── Headings ── */
+    .h-lg { font-size: clamp(26px,4vw,40px); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
+    .h-md { font-size: clamp(21px,3vw,28px); font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
+    .body-lg { font-size: 18px; line-height: 1.75; color: #444; }
+    .body-md { font-size: 15px; line-height: 1.7;  color: #555; }
+
+    /* ── Manifesto ── */
+    .manifesto-block {
+      background: #1A1A1A;
+      border: 3px solid var(--black);
+      box-shadow: 7px 7px 0 var(--orange);
+      padding: 36px 40px;
+    }
+    @media (max-width: 640px) { .manifesto-block { padding: 28px 24px; box-shadow: 5px 5px 0 var(--orange); } }
+
+    /* ── 4 Blocos compactos ── */
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px 48px;
+    }
+    @media (max-width: 600px) { .blocks-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .block-num { font-family: 'VT323', monospace; font-size: 60px; color: var(--orange); line-height: .85; margin-bottom: 8px; }
+
+    /* ── Monique bio ── */
+    .monique-grid { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: start; }
+    @media (max-width: 800px) { .monique-grid { grid-template-columns: 1fr; } }
+    .foto-wrap { position: relative; }
+    .foto-inner {
+      border: 3px solid var(--black); box-shadow: 7px 7px 0 var(--orange);
+      overflow: hidden; transform: rotate(-1.5deg); background: #e0e0e0;
+      min-height: 440px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px; color: #aaa; font-size: 13px; text-align: center; padding: 20px;
+    }
+    .foto-inner img { width: 100%; display: block; }
+    .foto-label { text-align: right; margin-top: 12px; font-family: 'VT323', monospace; font-size: 16px; color: #888; letter-spacing: .06em; }
+
+    /* ── Testimonials ── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+    @media (max-width: 768px) { .testi-grid { grid-template-columns: 1fr; } }
+    .testi-card { background: var(--white); border: 2px solid var(--black); box-shadow: 4px 4px 0 var(--black); overflow: hidden; }
+    .testi-header { padding: 8px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #eee; }
+    .testi-img-area {
+      min-height: 200px; background: #F0F0F0;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      gap: 6px; color: #bbb; font-size: 12px; text-align: center; padding: 20px;
+    }
+    .testi-img-area img { width: 100%; display: block; }
+    .testi-caption { padding: 14px 16px; border-top: 1px solid #eee; background: var(--white); }
+    .testi-caption p { font-size: 13px; font-weight: 700; color: var(--dark); line-height: 1.5; margin-bottom: 4px; }
+    .testi-caption span { font-size: 12px; color: #999; }
+
+    /* ── Price card ── */
+    .price-card {
+      background: var(--white); padding: 44px 40px; max-width: 560px;
+      border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange);
+    }
+    .price-amount { font-size: 96px; font-weight: 900; letter-spacing: -.04em; color: var(--dark); line-height: 1; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .check-tick { color: var(--orange); font-weight: 800; font-size: 18px; line-height: 1.3; min-width: 18px; }
+    .check-text { font-size: 16px; color: var(--dark); line-height: 1.5; }
+
+    /* ── FAQ ── */
+    .faq-item { border-bottom: 1px solid #ddd; }
+    .faq-btn {
+      width: 100%; text-align: left; padding: 18px 0; font-size: 16px; font-weight: 600;
+      color: var(--dark); background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: 'Inter', sans-serif;
+    }
+    .faq-icon { font-size: 22px; color: var(--orange); min-width: 22px; text-align: center; }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-body.open { max-height: 340px; }
+    .faq-body p { font-size: 15px; color: #555; line-height: 1.7; padding-bottom: 18px; }
+
+    /* ── Sticky CTA ── */
+    #sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: #fff; border-top: 2px solid var(--black); padding: 12px 16px; display: none; }
+    @media (max-width: 768px) { #sticky-cta.show { display: block; } }
+
+    @media (max-width: 640px) {
+      .sec  { padding: 64px 0; }
+      .wrap, .wrap-md, .wrap-sm { padding: 0 20px; }
+      .price-card { padding: 32px 24px; }
+      .price-amount { font-size: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;z-index:100;background:#1A1A1A;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+  <p style="font-size:13px;color:#aaa;line-height:1.5;flex:1;min-width:180px;">
+    Este site usa cookies. Ao continuar, você concorda com nossa
+    <a href="#" style="color:var(--orange);">política de privacidade</a>.
+  </p>
+  <button type="button" onclick="acceptCookies()" class="btn btn-sm">Entendi</button>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5521999524664?text=Oi%20Monique!%20Quero%20saber%20mais%20sobre%20o%20workshop%20Claude%20na%20Pr%C3%A1tica"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Fale com a Monique no WhatsApp"
+   style="position:fixed;bottom:90px;right:20px;z-index:50;width:52px;height:52px;background:#25D366;border-radius:50%;border:2px solid var(--black);box-shadow:3px 3px 0 var(--black);display:flex;align-items:center;justify-content:center;text-decoration:none;">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- STICKY CTA MOBILE -->
+<div id="sticky-cta">
+  <a href="<!-- REPLACE: link-kiwify -->" class="btn btn-full" style="font-size:15px;padding:14px 20px;">
+    Garantir minha vaga — R$97
+  </a>
+</div>
+
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section class="sec bg-dots-dark" style="padding:80px 0 96px;">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div>
+        <div class="fu" style="display:inline-flex;align-items:center;gap:10px;border:2px solid #555;padding:7px 14px;margin-bottom:32px;box-shadow:3px 3px 0 rgba(255,90,0,.4);">
+          <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <span class="vt323" style="font-size:16px;color:#aaa;letter-spacing:.06em;">WORKSHOP AO VIVO &nbsp;·&nbsp; 11/06 &nbsp;·&nbsp; 19H</span>
+        </div>
+
+        <h1 class="hero-title fu fu-d1" style="margin-bottom:24px;">
+          Claude<br>na<br><span class="accent">Prática</span>
+        </h1>
+
+        <p class="hero-sub fu fu-d2" style="margin-bottom:12px;">
+          Muita dica sobre IA por aí.<br>Mas fazer junto é diferente, né?
+        </p>
+        <p class="hero-body fu fu-d2" style="max-width:440px;margin-bottom:40px;">
+          Em 3 horas ao vivo, a gente configura o Claude do zero pra você sair usando de verdade, no trabalho e na vida.
+        </p>
+
+        <div class="fu fu-d3">
+          <a href="<!-- REPLACE: link-kiwify -->" class="btn" style="font-size:18px;padding:19px 44px;">
+            Garantir minha vaga por R$97
+          </a>
+          <p style="margin-top:12px;font-size:13px;color:#666;">Ao vivo no dia 11/06 · 19h · 3 horas · prática junto</p>
+        </div>
+      </div>
+
+      <div class="fu fu-d2" style="transform:rotate(1.5deg);">
+        <div class="chat-win">
+          <div class="chat-bar">
+            <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <span class="chat-bar-title">CLAUDE.AI — PROJETO: MEU NEGÓCIO</span>
+          </div>
+          <div class="chat-body">
+            <div class="msg-user">Escreve um post pra minha loja pra hoje</div>
+            <div class="msg-claude">
+              <div class="msg-tag">✦ Projeto ativo · usando contexto da sua marca</div>
+              Com base no tom direto e acolhedor da sua marca, público feminino 30-45, foco em praticidade do dia a dia...
+            </div>
+            <div class="msg-user">Perfeito. E pra Instagram?</div>
+            <div class="msg-claude">
+              <div class="msg-tag">✦ Skill: Conteúdo aplicada</div>
+              Caption:<br>
+              "Você sabia que dá pra resolver isso em 5 minutos?..." ✓ Legenda, hashtags e CTA incluídos.
+            </div>
+          </div>
+          <div style="background:#252525;padding:8px 14px;text-align:right;">
+            <span class="vt323" style="font-size:13px;color:#666;">SEM ESSE WORKSHOP, TODA CONVERSA COMEÇA DO ZERO.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     NARRATIVA
+══════════════════════════════ -->
+<section class="sec" style="background:var(--white);">
+  <div class="wrap-sm">
+    <div class="fu" style="display:flex;flex-direction:column;gap:20px;">
+      <p class="body-lg">Antes de te ensinar, eu fiz uma coisa que acho que todo professor deveria fazer: assisti mais de 10 treinamentos de Claude pra ver o que o mercado tava ensinando e fazer a curadoria do que valia a pena trazer pra você.</p>
+      <p class="body-lg">E o que eu vi me incomodou.</p>
+      <p class="body-lg">A maioria ou mostrava o Claude de forma superficial, tipo &#8220;abre aqui, escreve aqui, pronto&#8221;, ou ensinava de um jeito tão técnico que a pessoa saía mais confusa do que tinha entrado. Ninguém configurava junto com a aluna. Era teoria, dica solta, prompt pronto pra copiar.</p>
+      <p class="body-lg">E eu pensei: eu queria ter aprendido de um jeito diferente.</p>
+      <p style="font-size:20px;font-weight:800;color:var(--dark);">Foi assim que esse workshop nasceu.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     OS 4 BLOCOS
+══════════════════════════════ -->
+<section class="sec" style="background:var(--offwhite);border-top:1px solid #e0e0e0;">
+  <div class="wrap-md">
+
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">COMO FUNCIONA</span>
+    </div>
+    <h2 class="h-lg fu fu-d1" style="margin-bottom:8px;">São 3 horas ao vivo.</h2>
+    <p class="body-lg fu fu-d1" style="margin-bottom:40px;color:#555;">A gente faz junto.</p>
+
+    <div class="manifesto-block fu" style="margin-bottom:56px;">
+      <p style="font-size:clamp(19px,3vw,24px);font-weight:800;color:var(--white);line-height:1.4;">
+        Aqui você não sai com anotação. Sai com o Projeto montado, a Skill criada, a extensão funcionando. Coisa pronta. Não promessa pra depois.
+      </p>
+    </div>
+
+    <div class="blocks-grid fu fu-d1">
+
+      <div>
+        <div class="block-num">01</div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.2;">Migração <span style="font-size:13px;font-weight:400;color:#bbb;">(~20 min)</span></h3>
+        <p class="body-md">Primeiro, eu te ajudo a sair do ChatGPT pro Claude levando todo contexto que você já construiu lá. Não joga nada fora. Tudo migra.</p>
+      </div>
+
+      <div>
+        <div class="block-num">02</div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.2;">Projetos <span style="font-size:13px;font-weight:400;color:#bbb;">(~35 min)</span></h3>
+        <p class="body-md">Depois, a gente entra em Projetos. Esse é o bloco que mais transforma o jeito da pessoa usar Claude. Eu monto ao vivo o Projeto da empresa, do trabalho ou de um projeto pessoal de uma participante voluntária, e você faz o seu junto, do seu jeito.</p>
+      </div>
+
+      <div>
+        <div class="block-num">03</div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.2;">Skills <span style="font-size:13px;font-weight:400;color:#bbb;">(~25 min)</span></h3>
+        <p class="body-md">Aí a gente vai pra Skills. Eu te mostro o que é uma Skill, como baixar Skills prontas em menos de 5 minutos, e a gente cria uma do zero, ao vivo. Você não precisa saber programar. Skill é texto.</p>
+      </div>
+
+      <div>
+        <div class="block-num">04</div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.2;">Extensão Chrome + Claude Design <span style="font-size:13px;font-weight:400;color:#bbb;">(~15 min)</span></h3>
+        <p class="body-md">Por último, a gente instala junto a extensão do Chrome. Em menos de 5 minutos, o Claude tá rodando em qualquer aba do seu navegador, dentro do Instagram, dentro do Gmail, onde você quiser. E eu te mostro o Claude Design, feature nova que lançou em abril desse ano, que ainda tá voando abaixo do radar.</p>
+      </div>
+
+    </div>
+
+    <p class="fu" style="margin-top:48px;font-size:14px;font-weight:700;color:var(--blue);padding:12px 16px;background:#EEF0FF;border-left:3px solid var(--blue);display:inline-block;">Recomendo ter o Claude Pro ativo pra aproveitar 100% na prática, tá? Skills e Claude Design são features do Pro, e Projetos rendem muito mais com a capacidade maior do plano pago.</p>
+
+    <div class="fu" style="text-align:center;margin-top:40px;padding-top:40px;border-top:1px solid #d8d8d8;">
+      <a href="<!-- REPLACE: link-kiwify -->" class="btn">Garantir minha vaga por R$97</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     BÔNUS
+══════════════════════════════ -->
+<section class="sec bg-dots-light">
+  <div class="wrap-sm">
+
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">BÔNUS</span>
+    </div>
+    <h2 class="h-lg fu fu-d1" style="margin-bottom:16px;">E tem mais.</h2>
+    <p class="body-lg fu fu-d1" style="margin-bottom:40px;">Quando você se inscreve, na mesma hora você já recebe duas coisas pra usar antes do workshop.</p>
+
+    <div class="fu fu-d1" style="background:var(--white);border:2px solid var(--black);box-shadow:5px 5px 0 var(--orange);padding:32px;margin-bottom:20px;">
+      <span class="s-label" style="margin-bottom:12px;">BÔNUS 01</span>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--dark);">&#8220;Sua Empresa em 5 Blocos&#8221;</h3>
+      <p class="body-md">A primeira é um documento que eu criei chamado &#8220;Sua Empresa em 5 Blocos&#8221;. É um diagnóstico completo do seu negócio: posicionamento, voz, público, perguntas frequentes, oferta. Esse tipo de material é vendido por consultoria como produto separado, por bem mais do que você paga no workshop inteiro. E você ganha junto.</p>
+    </div>
+
+    <div class="fu fu-d2" style="background:var(--white);border:2px solid var(--black);box-shadow:5px 5px 0 var(--orange);padding:32px;margin-bottom:40px;">
+      <span class="s-label" style="margin-bottom:12px;">BÔNUS 02</span>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;color:var(--dark);">3 GPTs criados pela Monique</h3>
+      <p class="body-md">A segunda é 3 GPTs que eu criei pra te ajudar a preencher esse documento. Um pra extrair seu tom de voz, um pra definir sua empresa, um pra definir seu público. Cada um resolve uma parte do diagnóstico. Você usa antes do workshop e continua usando depois, pro seu trabalho.</p>
+    </div>
+
+    <p class="fu fu-d2 body-md" style="padding-left:20px;border-left:3px solid var(--orange);">Quem chega com o documento preenchido tem mais chance de ser escolhida pra demo do Bloco 2, onde o Projeto vai ser montado ao vivo na sua frente.</p>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     DEPOIMENTOS
+══════════════════════════════ -->
+<section class="sec" style="background:var(--warm);">
+  <div class="wrap-md">
+
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">PROVA SOCIAL</span>
+    </div>
+    <h2 class="h-lg fu fu-d1" style="margin-bottom:48px;">Quem foi, conta.</h2>
+
+    <div class="testi-grid">
+
+      <div class="testi-card fu" style="transform:rotate(-2deg);">
+        <div class="testi-header" style="background:#25D366;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span style="font-size:12px;font-weight:700;color:white;">WhatsApp</span>
+        </div>
+        <!-- REPLACE: <img src="depoimentos/01.png" alt="Depoimento Ricardo" style="width:100%;display:block;"> -->
+        <div class="testi-img-area" style="background:#ECE5DD;"><span style="font-size:24px;">📱</span><span>Print do WhatsApp</span><small>depoimentos/01.png</small></div>
+        <div class="testi-caption">
+          <p>Frase do depoimento do Ricardo — substituir pelo texto real quando disponível.</p>
+          <span>Ricardo · turma maio 2026</span>
+        </div>
+      </div>
+
+      <div class="testi-card fu fu-d1" style="transform:rotate(1.2deg);">
+        <div class="testi-header" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span style="font-size:12px;font-weight:700;color:white;">Instagram</span>
+        </div>
+        <!-- REPLACE: <img src="depoimentos/02.png" alt="Depoimento Glaucia" style="width:100%;display:block;"> -->
+        <div class="testi-img-area"><span style="font-size:24px;">📸</span><span>Print do Instagram</span><small>depoimentos/02.png</small></div>
+        <div class="testi-caption">
+          <p>Frase do depoimento da Glaucia — substituir pelo texto real quando disponível.</p>
+          <span>Glaucia · turma maio 2026</span>
+        </div>
+      </div>
+
+      <div class="testi-card fu fu-d2" style="transform:rotate(-0.8deg);">
+        <div class="testi-header" style="background:var(--dark);">
+          <span style="font-size:12px;font-weight:700;color:#aaa;font-family:'VT323',monospace;letter-spacing:.06em;">MENSAGEM</span>
+        </div>
+        <!-- REPLACE: <img src="depoimentos/03.png" alt="Depoimento Angélica" style="width:100%;display:block;"> -->
+        <div class="testi-img-area" style="background:#F5F5F5;"><span style="font-size:24px;">💬</span><span>Print da mensagem</span><small>depoimentos/03.png</small></div>
+        <div class="testi-caption">
+          <p>Frase do depoimento da Angélica — substituir pelo texto real quando disponível.</p>
+          <span>Angélica · turma maio 2026</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     OFERTA
+══════════════════════════════ -->
+<section class="sec" style="background:var(--white);">
+  <div class="wrap-sm">
+
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">OFERTA</span>
+    </div>
+    <h2 class="h-lg fu fu-d1" style="margin-bottom:40px;">O que você leva:</h2>
+
+    <div class="price-card hs-fat fu">
+
+      <div class="check-row"><span class="check-tick">✓</span><span class="check-text">Workshop ao vivo de 3 horas no dia 11/06 às 19h, pelo Google Meet</span></div>
+      <div class="check-row"><span class="check-tick">✓</span><span class="check-text">Gravação completa disponível por 3 meses</span></div>
+      <div class="check-row"><span class="check-tick">✓</span><span class="check-text">Grupo aberto por 1 semana depois do workshop pra tirar dúvidas e trocar experiências</span></div>
+      <div class="check-row"><span class="check-tick">✓</span><span class="check-text">Documento &#8220;Sua Empresa em 5 Blocos&#8221; entregue na hora da inscrição</span></div>
+      <div class="check-row" style="margin-bottom:0;"><span class="check-tick">✓</span><span class="check-text">3 GPTs criados por mim, entregues também na inscrição</span></div>
+
+      <div style="border-top:2px solid #eee;margin:28px 0 8px;">
+        <p class="price-amount" style="margin-top:20px;">R$97</p>
+        <p style="font-size:13px;color:#999;margin-top:8px;margin-bottom:28px;">à vista no cartão, PIX ou boleto.</p>
+      </div>
+
+      <a href="<!-- REPLACE: link-kiwify -->" class="btn btn-full" style="font-size:18px;">Garantir minha vaga por R$97</a>
+      <p style="font-size:13px;color:#aaa;font-style:italic;margin-top:14px;text-align:center;">Não gostou? Se você pedir dentro de 7 dias, eu devolvo.</p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     MONIQUE
+══════════════════════════════ -->
+<section class="sec" style="background:var(--offwhite);">
+  <div class="wrap-md">
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">QUEM TE ENSINA</span>
+    </div>
+    <div class="monique-grid">
+
+      <div class="fu">
+        <div class="foto-wrap">
+          <div class="foto-inner">
+            <!--
+              Adicione monique.jpg na pasta e substitua por:
+              <img src="monique.jpg" alt="Monique">
+            -->
+            <span style="font-size:40px;color:#ddd;">📷</span>
+            <p style="font-size:13px;color:#bbb;text-align:center;">Sua foto aqui<br><small>monique.jpg</small></p>
+          </div>
+          <p class="foto-label">MONIQUE · FUNDADORA</p>
+        </div>
+      </div>
+
+      <div class="fu fu-d1">
+        <p class="body-lg" style="margin-bottom:16px;"><strong style="color:var(--dark);">Eu sou a Monique.</strong></p>
+        <p class="body-lg" style="margin-bottom:16px;">
+          Tenho 15 anos atuando em projetos de aprendizagem e inovação. Passei pela SC Johnson, pela UOL e pela BRF, onde implementei uma plataforma de aprendizagem pra 110 mil pessoas. Liderei mais de 500 grupos de inovação. E vi muita ferramenta passar por aí.
+        </p>
+        <p class="body-lg" style="margin-bottom:16px;">
+          Quando comecei a usar o Claude, fui descobrindo na prática o que ele dá. E rápido entendi que a maior parte das pessoas não tava nem perto de tirar dele o que dava pra tirar.
+        </p>
+        <p class="body-lg" style="margin-bottom:16px;">
+          A maioria abre uma IA, digita uma pergunta, lê a resposta. Funciona. Mas isso é 10% do que tem ali dentro.
+        </p>
+        <p class="body-lg" style="margin-bottom:16px;">
+          Os outros 90% mora em três coisas: <strong style="color:var(--dark);">Projetos, Skills e Memória.</strong>
+        </p>
+        <p class="body-lg">
+          Quando você entende essas três funções, o Claude para de ser uma IA que você consulta toda hora explicando o contexto do zero, e passa a entender o que você faz, o seu tom, o seu negócio.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FAQ
+══════════════════════════════ -->
+<section class="sec" style="background:var(--offwhite);">
+  <div class="wrap-sm">
+
+    <div class="fu" style="margin-bottom:12px;">
+      <span class="s-label">DÚVIDAS</span>
+    </div>
+    <h2 class="h-lg fu fu-d1" style="margin-bottom:36px;">Algumas dúvidas que sempre aparecem:</h2>
+
+    <div class="fu fu-d1">
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          E se eu nunca usei o Claude?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Tranquilo. O primeiro bloco é exatamente sobre como começar e como trazer o que você já construiu em outra IA. A aula é desenhada pra qualquer pessoa que usa IA, independente de qual.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          Preciso ter Claude Pro?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Recomendo ter o Claude Pro ativo pra aproveitar 100% na prática, tá? Skills e Projetos funcionam muito melhor com Pro. Se você ainda não tem, vale assinar antes do workshop.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          Fica gravado mesmo se eu não puder ao vivo?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Fica. Gravação completa, disponível por 3 meses, pra todo mundo que comprou.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          E se eu já uso o Claude bastante?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <p>A maioria das pessoas que usa Claude faz tempo nunca configurou Projetos com contexto real, ou nunca criou uma Skill própria. Esses dois blocos sozinhos mudam o jogo, mesmo pra quem já tá no Pro.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     CTA FINAL
+══════════════════════════════ -->
+<section class="sec" style="background:var(--dark);">
+  <div class="wrap-sm" style="text-align:center;">
+
+    <p class="fu" style="font-size:clamp(40px,7vw,68px);font-weight:900;letter-spacing:-.035em;color:var(--white);line-height:.95;margin-bottom:16px;">
+      Dia 11 de junho.<br><span style="color:var(--orange);">3 horas. Ao vivo.</span>
+    </p>
+    <p class="fu fu-d1 vt323" style="font-size:16px;letter-spacing:.16em;color:#555;margin-bottom:44px;">SÃO SÓ 50 VAGAS</p>
+
+    <div class="fu fu-d2">
+      <a href="<!-- REPLACE: link-kiwify -->" class="btn" style="font-size:18px;padding:20px 48px;">Garantir minha vaga por R$97</a>
+      <p style="font-size:13px;color:#555;margin-top:14px;">Ao vivo no dia 11/06 · 19h · 3 horas · prática junto</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background:#111;padding:28px 24px;text-align:center;">
+  <p style="font-size:13px;color:#444;margin-bottom:6px;">
+    © 2026 Monique Tecnologia &nbsp;·&nbsp;
+    <a href="#" style="color:#444;text-decoration:underline;">Política de Privacidade</a>
+  </p>
+  <p style="font-size:13px;color:#333;">@moniquetecnologia &nbsp;·&nbsp; (21) 99952-4664</p>
+</footer>
+
+
+<script>
+  (function() {
+    try { if (localStorage.getItem('cookieOk')) document.getElementById('cookie-banner').style.display = 'none'; } catch(e) {}
+  })();
+  function acceptCookies() {
+    try { localStorage.setItem('cookieOk','1'); } catch(e) {}
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  function toggleFaq(btn) {
+    var body = btn.nextElementSibling;
+    var icon = btn.querySelector('.faq-icon');
+    var open = body.classList.contains('open');
+    document.querySelectorAll('.faq-body').forEach(function(b){ b.classList.remove('open'); });
+    document.querySelectorAll('.faq-icon').forEach(function(i){ i.textContent='+'; });
+    if (!open) { body.classList.add('open'); icon.textContent='×'; }
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fu').forEach(function(el){ observer.observe(el); });
+
+  var stickyCta = document.getElementById('sticky-cta');
+  var firstSec  = document.querySelector('section');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > (firstSec ? firstSec.offsetHeight : 500)) {
+      stickyCta.classList.add('show');
+    } else {
+      stickyCta.classList.remove('show');
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
